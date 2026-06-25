@@ -1,1 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pramit Saha | Azure Data Engineer & Cloud Architect</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Pramit Saha - Azure Data Engineer and Cloud Architect with 11+ years of experience in designing and implementing scalable cloud-native data platforms on Microsoft Azure." />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-alt: #111729;
+      --accent: #4f46e5;
+      --accent-soft: rgba(79, 70, 229, 0.15);
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --chip-bg: #1f2937;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.75);
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --max-width: 1080px;
+    }
 
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-main);
+      background: radial-gradient(circle at top, #1e293b 0, #020617 55%);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      max-width: var(--max-width);
+      margin: 32px auto 56px;
+      padding: 0 16px;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr);
+      gap: 32px;
+      padding: 24px 24px 28px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(17, 24, 39, 0.98));
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(18px);
+    }
+
+    @media (max-width: 768px) {
+      header {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .title-block h1 {
+      margin: 0 0 6px;
+      font-size: 2.1rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .title-block h2 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #a5b4fc;
+    }
+
+    .title-block p {
+      margin: 4px 0 0;
+      font-size: 0.98rem;
+      color: var(--muted);
+    }
+
+    .tagline-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 0 14px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      border: 1px solid rgba(129, 140, 248, 0.5);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #c7d2fe;
+    }
+
+    .tagline-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.18);
+    }
+
+    .meta-row {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(51, 65, 85, 0.9);
+    }
+
+    .meta-pill span {
+      font-size: 0.78rem;
+    }
+
+    .contact-links {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .contact-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      color: var(--text);
+    }
+
+    .contact-links a.primary {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      border-color: transparent;
+    }
+
+    .contact-links a span.icon {
+      font-size: 1rem;
+    }
+
+    .headshot-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .headshot-card {
+      position: relative;
+      width: 210px;
+      max-width: 100%;
+    }
+
+    .headshot-inner {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.95);
+      background: #020617;
+    }
+
+    .headshot-inner img {
+      width: 100%;
+      display: block;
+      height: auto;
+    }
+
+    .headshot-badge {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      padding: 6px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      font-size: 0.7rem;
+      color: var(--muted);
+      backdrop-filter: blur(12px);
+    }
+
+    main {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1.3fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    section {
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, rgba(30, 64, 175, 0.22), rgba(15, 23, 42, 0.98));
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(30, 64, 175, 0.45);
+      padding: 18px 18px 16px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+    }
+
+    .card.alt {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(24, 24, 27, 0.96));
+      border-color: rgba(39, 39, 42, 0.9);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .card-header h3 {
+      margin: 0;
+      font-size: 0.95rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #a5b4fc;
+    }
+
+    .card-header span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .summary-text {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .summary-text strong {
+      color: #e5e7eb;
+      font-weight: 600;
+    }
+
+    .experience-item {
+      padding: 10px 0 10px;
+      border-bottom: 1px solid rgba(31, 41, 55, 0.85);
+    }
+
+    .experience-item:last-child {
+      border-bottom: none;
+    }
+
+    .experience-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .experience-role {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    .experience-company {
+      font-size: 0.86rem;
+      color: #cbd5f5;
+    }
+
+    .experience-dates,
+    .experience-location {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .experience-tags {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .chip {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--chip-bg);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      font-size: 0.76rem;
+      color: #e5e7eb;
+    }
+
+    .chip.outline {
+      background: transparent;
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .grid-two {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .edu-item {
+      margin-bottom: 8px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .edu-item div:first-child {
+      color: #e5e7eb;
+      font-weight: 500;
+    }
+
+    .footer {
+      margin-top: 28px;
+      padding: 14px 4px 0;
+      border-top: 1px solid rgba(31, 41, 55, 0.85);
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .footer a {
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="title-block">
+        <div class="tagline-chip">
+          <span class="tagline-dot"></span>
+          <span>Azure data & cloud architecture</span>
+        </div>
+        <h2>Architect Senior Lead • Azure</h2>
+        <h1>Pramit Saha</h1>
+        <p>
+          Results-driven Azure Data Engineer and Cloud Architect with 11+ years of experience
+          designing and implementing scalable cloud-native data platforms on Microsoft Azure.
+        </p>
+        <p>
+          Currently driving architecture, engineering best practices, and high-performing teams at Tata Consultancy Services (TCS)
+          across BFSI, Manufacturing, Energy, and product-based domains.
+        </p>
+
+        <div class="meta-row">
+          <div class="meta-pill">
+            <span>📍</span><span>Kolkata, West Bengal, India</span>
+          </div>
+          <div class="meta-pill">
+            <span>🗓️</span><span>12+ years experience</span>
+          </div>
+        </div>
+
+        <div class="contact-links">
+          <a class="primary" href="mailto:pramits83@gmail.com">
+            <span class="icon">✉️</span><span>Email</span>
+          </a>
+          <a href="tel:+919730449079">
+            <span class="icon">📞</span><span>+91-9730449079</span>
+          </a>
+          <a href="https://www.linkedin.com/in/pramit-saha-20623657/" target="_blank" rel="noreferrer">
+            <span class="icon">🔗</span><span>LinkedIn</span>
+          </a>
+          <a href="https://medium.com/@pramits83" target="_blank" rel="noreferrer">
+            <span class="icon">✏️</span><span>Medium</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="headshot-wrap">
+        <div class="headshot-card">
+          <div class="headshot-inner">
+            <!-- Replace `profile.jpg` with your deployed image path -->
+            <img src="profile.jpg" alt="Portrait of Pramit Saha" />
+            <div class="headshot-badge">
+              Azure Data Engineer • Cloud Architect
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div>
+        <section class="card">
+          <div class="card-header">
+            <h3>Experience</h3>
+          </div>
+
+          <div class="experience-item">
+            <div class="experience-header">
+              <div>
+                <div class="experience-role">Architect Senior Lead</div>
+                <div class="experience-company">Tata Consultancy Services (TCS)</div>
+              </div>
+              <div class="experience-dates">Jan 2021 – Present</div>
+            </div>
+            <div class="experience-location">Kolkata, India • Global delivery</div>
+            <div class="experience-tags">
+              Leading architecture and implementation of Azure-based data platforms, event-driven solutions, and microservices for large enterprise programs.
+            </div>
+            <div class="chip-row">
+              <span class="chip">Azure Data Engineering</span>
+              <span class="chip">PaaS & Serverless</span>
+              <span class="chip">Microservices</span>
+              <span class="chip">Solution Architecture</span>
+            </div>
+          </div>
+
+          <div class="experience-item">
+            <div class="experience-header">
+              <div>
+                <div class="experience-role">Software Engineer</div>
+                <div class="experience-company">Accenture Pvt Ltd</div>
+              </div>
+              <div class="experience-dates">Mar 2018 – Dec 2020</div>
+            </div>
+            <div class="experience-tags">
+              Delivered enterprise data engineering, integration, and application solutions using Microsoft technologies and Azure services.
+            </div>
+          </div>
+
+          <div class="experience-item">
+            <div class="experience-header">
+              <div>
+                <div class="experience-role">Software Engineer</div>
+                <div class="experience-company">Cybage Software Pvt Ltd</div>
+              </div>
+              <div class="experience-dates">Aug 2017 – Mar 2018</div>
+            </div>
+            <div class="experience-tags">
+              Built and maintained data-driven applications and services for global clients.
+            </div>
+          </div>
+
+          <div class="experience-item">
+            <div class="experience-header">
+              <div>
+                <div class="experience-role">Software Engineer</div>
+                <div class="experience-company">Synechron Pvt Ltd</div>
+              </div>
+              <div class="experience-dates">May 2014 – Aug 2017</div>
+            </div>
+            <div class="experience-tags">
+              Worked on full-stack development and data-centric solutions in BFSI engagements.
+            </div>
+          </div>
+        </section>
+
+        <section class="card alt">
+          <div class="card-header">
+            <h3>Summary</h3>
+          </div>
+          <p class="summary-text">
+            I specialize in architecting and delivering <strong>cloud-native data platforms</strong> on Microsoft Azure, with hands-on expertise across data ingestion, streaming, storage, processing, and analytics workloads.
+          </p>
+          <p class="summary-text">
+            Over 11+ years, I have led high-performing engineering teams, shaped solution blueprints, and driven best practices for reliability, cost optimization, and performance in mission-critical enterprise programs.
+          </p>
+        </section>
+      </div>
+
+      <div>
+        <section class="card alt">
+          <div class="card-header">
+            <h3>Core skills</h3>
+          </div>
+          <div class="chip-row">
+            <span class="chip">Azure Data Engineering</span>
+            <span class="chip">Azure Data Factory</span>
+            <span class="chip">Azure Stream Analytics</span>
+            <span class="chip">Azure Event Hubs</span>
+            <span class="chip">Azure Synapse Analytics</span>
+            <span class="chip">Azure Data Lake Storage (ADLS)</span>
+            <span class="chip">Cosmos DB</span>
+            <span class="chip">Azure SQL</span>
+            <span class="chip">Azure Functions</span>
+            <span class="chip">Logic Apps</span>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h3>Certifications</h3>
+          </div>
+          <div class="chip-row">
+            <span class="chip outline">Microsoft Certified: Azure Data Engineer Associate</span>
+            <span class="chip outline">Developing Solutions for Microsoft Azure</span>
+            <span class="chip outline">Microsoft Azure Fundamentals</span>
+            <span class="chip outline">Microsoft Azure AI Fundamentals</span>
+          </div>
+        </section>
+
+        <section class="card alt">
+          <div class="card-header">
+            <h3>Education</h3>
+          </div>
+          <div class="grid-two">
+            <div>
+              <div class="edu-item">
+                <div>Supreme Knowledge Foundation Group of Institutions</div>
+                <div>B.Tech – Information Technology</div>
+              </div>
+            </div>
+            <div>
+              <div class="edu-item">
+                <div>Little Star High School</div>
+                <div>12th Grade – ISC</div>
+              </div>
+              <div class="edu-item">
+                <div>Little Star High School</div>
+                <div>10th Grade – ICSE</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h3>Writing</h3>
+            <span>Medium</span>
+          </div>
+          <p class="summary-text">
+            I share learnings, patterns, and practical insights on Azure architecture, data engineering, and cloud-native design on my Medium publication.
+          </p>
+          <p class="summary-text">
+            Explore my articles and technical notes on
+            <a href="https://medium.com/@pramits83" target="_blank" rel="noreferrer">Medium</a>.
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <div class="footer">
+      © <span id="year"></span> Pramit Saha · Azure Data Engineer & Cloud Architect
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
